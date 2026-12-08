@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$G$ is a finite unweighted simple digraph, with no loops and with opposite arcs allowed.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n m : ℕ) (A : Matrix (Fin n) (Fin n) ℝ),\n    (∀ i j, A i j = 0 ∨ A i j = 1) → (∀ i, A i i = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ have $m>3$ arcs.",
+      "id": "arc-count",
+      "lean_fragment": "moutsinasB3ArcTotal A = (m : ℝ) → 3 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $g$ be the minimum Euclidean norm vector among the minimizers of $\\|Mx-d\\|_2$.",
+      "id": "forward-levels",
+      "lean_fragment": "(∀ x, moutsinasB3ForwardResidual A g ≤ moutsinasB3ForwardResidual A x) ∧\n    ∀ x, (∀ y, moutsinasB3ForwardResidual A x ≤ moutsinasB3ForwardResidual A y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\eta_f(G)=1-\\frac{1}{m}\\sum_{i\\to j}(g_j-g_i),",
+      "id": "forward-coefficient",
+      "lean_fragment": "1 - (∑ i, ∑ j, A i j * (g j - g i)) / moutsinasB3ArcTotal A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\eta_f(G)=2/m$ hold if and only if $G$ is weakly connected",
+      "id": "weak-connectivity-and-equivalence",
+      "lean_fragment": "(moutsinasB3ForwardDemocracy A g = 2 / (m : ℝ) ↔\n        (SimpleGraph.fromRel fun i j => A i j = 1).Connected ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has exactly one minimal source subgraph consisting of a source pair, with every other minimal source subgraph consisting of a single source vertex?",
+      "id": "minimal-source-structure",
+      "lean_fragment": "∃ S, MoutsinasB3MinimalSource A S ∧ MoutsinasB3SourcePair A S ∧\n          ∀ T, MoutsinasB3MinimalSource A T → T ≠ S → T.card = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-310e0744c26a262a155c64c36cef97455e1816fd",
+  "reading": {
+    "en": {
+      "contribution": "This target records the exact forward equality and proposed structural characterization from the second sentence of Conjecture B.3.",
+      "credit": "Giannis Moutsinas, Choudhry Shuaib, Weisi Guo and Stephen Jarvis, arXiv:1908.04358v4 (2020), Appendix B, p. 22. The journal Supplementary Information repeats it as Conjecture 3.3.",
+      "motivation": "The authors’ source-subgraph formula for democracy coefficients motivates asking when the forward coefficient equals 2/m in an unweighted graph.",
+      "statement": "Let $G$ have $m>3$ arcs. Write $A=(a_{ij})$ for its binary adjacency matrix, $d_j=\\sum_i a_{ij}$ for its in-degrees, and $M=(\\operatorname{diag}(d)-A)^{\\mathsf T}$. Let $g$ be the minimum Euclidean norm vector among the minimizers of $\\|Mx-d\\|_2$. The forward democracy coefficient is\n\n$$\n\\eta_f(G)=1-\\frac{1}{m}\\sum_{i\\to j}(g_j-g_i),\n$$\n\nwhere the sum runs over the arcs. Does $\\eta_f(G)=2/m$ hold if and only if $G$ is weakly connected and has exactly one minimal source subgraph consisting of a source pair, with every other minimal source subgraph consisting of a single source vertex?",
+      "title": "Moutsinas et al. Conjecture B.3 on when the forward democracy coefficient equals 2/m"
+    },
+    "zh": {
+      "contribution": "收录猜想 B.3 第二句的等价式，保留弧数严格大于三、弱连通以及源点对与单源点的结构条件。",
+      "credit": "原题由 Giannis Moutsinas、Choudhry Shuaib、Weisi Guo 和 Stephen Jarvis 提出，见 2020 年 arXiv:1908.04358v4 附录 B 第 22 页。期刊补充材料以猜想 3.3 重述。",
+      "motivation": "原论文用最小源子图表达民主系数，并据此猜测无权图的前向民主系数何时等于 $2/m$。",
+      "statement": "设 $G$ 有 $m>3$ 条弧。记二元邻接矩阵为 $A=(a_{ij})$，入度为 $d_j=\\sum_i a_{ij}$，并设 $M=(\\operatorname{diag}(d)-A)^{\\mathsf T}$。令 $g$ 为使 $\\|Mx-d\\|_2$ 最小的向量中欧几里得范数最小的一个。前向民主系数定义为\n\n$$\n\\eta_f(G)=1-\\frac{1}{m}\\sum_{i\\to j}(g_j-g_i),\n$$\n\n其中求和遍历所有弧。$\\eta_f(G)=2/m$ 是否恰好在下述条件成立时成立？$G$ 弱连通，且恰有一个最小源子图是源点对，其余每个最小源子图均为一个源顶点。",
+      "title": "Moutsinas 等人的猜想 B.3：前向民主系数等于 2/m 的充要条件"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-202920-E8C7-MoutsinasConjectureB3ForwardDemocracyEquality",
+  "review_scope": {
+    "boundary_cases": "The premise m > 3 makes the denominator positive. Disconnected inputs and isolated vertices are admitted. Opposite arcs count twice as oriented arcs.",
+    "correspondence": {
+      "conclusion": "The forward coefficient equals 2/m exactly when G is weakly connected and has a single minimal source pair, with every other minimal source a singleton.",
+      "correspondence": "Binary real matrices on Fin n encode all such digraphs. The minimization and sum implement the analytical definitions. Connected on the symmetrized relation and the minimal-source predicates implement the right-hand conjunction.",
+      "definitions": "Section 2 gives the simple directed graph and Laplacian conventions. Definitions 3.1 and 3.2 define the forward levels and coefficient. Definition 2.2 and Lemma B.4 give the minimal source subgraph convention.",
+      "hypotheses": "G is a finite, unweighted, loopless simple directed graph with m > 3 arcs. Opposite arcs may coexist.",
+      "reviewer": "site-review-B0XhcDcJa3d54tc0QmNuyOFI9j77FoqRtp3CicuQu_U",
+      "scope": "The sole assertion is the second sentence of B.3. The excluded open intervals occur in its first sentence, and §3.2 Conjecture 3.6 separately asks about bounds by one and balance.",
+      "source_statement": "Appendix B, p. 22, Conjecture B.3 second sentence beginning “Moreover, if m > 3”. The journal Supplementary Information, p. 8, has the same sentence in Conjecture 3.3."
+    },
+    "dependencies": "The frozen target uses Mathlib for Euclidean norms, matrices and connectivity. The independent disproof compiled against this target using the frozen Lean and Mathlib versions.",
+    "domains": "Finite directed graphs, natural vertex and arc counts, real adjacency matrices and level vectors, and finite vertex subsets.",
+    "nonvacuity": "The four-arc graph 0↔1, 2→3→4 has minimum-norm forward levels (0,0,-1,0,1). The coefficient is 1/2 and its undirected graph has two components.",
+    "preparer": "site-publication-310e0744c26a262a155c64c36cef97455e1816fd",
+    "reviewer": "site-review-B0XhcDcJa3d54tc0QmNuyOFI9j77FoqRtp3CicuQu_U",
+    "source_sha256": "0099fe1c0e23a869acc19c4c9c0774ecc7c9bfd96324a74edcce150d4f7307e9",
+    "target_digest": "c2c4dc468bc6a295b30d3e51af2a7499156c7716ea0bb14870543c77fe0c83a4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giannis Moutsinas",
+      "Choudhry Shuaib",
+      "Weisi Guo",
+      "Stephen Jarvis"
+    ],
+    "locator": "arXiv:1908.04358v4, Appendix B, p. 22, Conjecture B.3, second sentence beginning “Moreover, if m > 3”.",
+    "path": "README.md",
+    "prior_credit": "Moutsinas, Shuaib, Guo and Jarvis posed this exact equivalence in arXiv v4 (2020) and repeated it in Supplementary Information, Conjecture 3.3 (2021). Their v2 Conjecture 3.19 (2019) is a precursor with a different structural condition.",
+    "revision": "310e0744c26a262a155c64c36cef97455e1816fd",
+    "sha256": "0099fe1c0e23a869acc19c4c9c0774ecc7c9bfd96324a74edcce150d4f7307e9"
+  },
+  "source_digest": "0099fe1c0e23a869acc19c4c9c0774ecc7c9bfd96324a74edcce150d4f7307e9",
+  "sources": {
+    "README.md": {
+      "sha256": "0099fe1c0e23a869acc19c4c9c0774ecc7c9bfd96324a74edcce150d4f7307e9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Data.Matrix.Mul\n\nopen Matrix\n\n/-- The in-degree of vertex j for binary adjacency A. -/\ndef moutsinasB3Indegree {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (j : Fin n) : ℝ :=\n  ∑ i, A i j\n\n/-- The Euclidean residual for the transposed in-degree Laplacian. -/\nnoncomputable def moutsinasB3ForwardResidual {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (x : Fin n → ℝ) : ℝ :=\n  let M := (Matrix.diagonal (moutsinasB3Indegree A) - A)ᵀ\n  ‖(WithLp.toLp 2 (M *ᵥ x - moutsinasB3Indegree A) : EuclideanSpace ℝ (Fin n))‖\n\n/-- Forward levels minimize the residual, then minimize Euclidean norm. -/\ndef MoutsinasB3IsForwardLevels {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (g : Fin n → ℝ) : Prop :=\n  (∀ x, moutsinasB3ForwardResidual A g ≤ moutsinasB3ForwardResidual A x) ∧\n    ∀ x, (∀ y, moutsinasB3ForwardResidual A x ≤ moutsinasB3ForwardResidual A y) →\n      ‖(WithLp.toLp 2 g : EuclideanSpace ℝ (Fin n))‖ ≤\n        ‖(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin n))‖\n\n/-- Each arc contributes one to the total. -/\ndef moutsinasB3ArcTotal {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  ∑ i, ∑ j, A i j\n\n/-- One minus the mean of the forward level differences over all arcs. -/\nnoncomputable def moutsinasB3ForwardDemocracy {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (g : Fin n → ℝ) : ℝ :=\n  1 - (∑ i, ∑ j, A i j * (g j - g i)) / moutsinasB3ArcTotal A\n\n/-- The vertices of S receive no arc from outside S. -/\ndef MoutsinasB3NoIncoming {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (S : Finset (Fin n)) : Prop :=\n  ∀ i ∉ S, ∀ j ∈ S, A i j = 0\n\n/-- The vertex set of a minimal source subgraph. -/\ndef MoutsinasB3MinimalSource {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (S : Finset (Fin n)) : Prop :=\n  S.Nonempty ∧ MoutsinasB3NoIncoming A S ∧\n    ∀ T, T.Nonempty → T ⊂ S → ¬ MoutsinasB3NoIncoming A T\n\n/-- A strongly connected subgraph on two vertices has both opposite arcs. -/\ndef MoutsinasB3SourcePair {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (S : Finset (Fin n)) : Prop :=\n  ∃ u v, u ≠ v ∧ S = {u, v} ∧ A u v = 1 ∧ A v u = 1\n\n/-- Moutsinas et al., Conjecture B.3, second sentence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (A : Matrix (Fin n) (Fin n) ℝ),\n    (∀ i j, A i j = 0 ∨ A i j = 1) → (∀ i, A i i = 0) →\n    moutsinasB3ArcTotal A = (m : ℝ) → 3 < m →\n    ∀ g, MoutsinasB3IsForwardLevels A g →\n      (moutsinasB3ForwardDemocracy A g = 2 / (m : ℝ) ↔\n        (SimpleGraph.fromRel fun i j => A i j = 1).Connected ∧\n        ∃ S, MoutsinasB3MinimalSource A S ∧ MoutsinasB3SourcePair A S ∧\n          ∀ T, MoutsinasB3MinimalSource A T → T ≠ S → T.card = 1)\n",
+    "state": "preparing",
+    "target_digest": "c2c4dc468bc6a295b30d3e51af2a7499156c7716ea0bb14870543c77fe0c83a4"
+  },
+  "target_id": "proposition"
+}
