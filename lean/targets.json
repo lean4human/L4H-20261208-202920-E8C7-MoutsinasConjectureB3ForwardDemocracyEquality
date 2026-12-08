@@ -24,6 +24,30 @@
           "value": "这个等价式询问，猜想 B.3 所指出的最小正值能否刻画源子图的结构。"
         }
       },
+      "review": {
+        "boundary_cases": "The premise m > 3 makes the denominator positive. Disconnected inputs and isolated vertices are admitted. Opposite arcs count twice as oriented arcs.",
+        "correspondence": {
+          "conclusion": "The forward coefficient equals 2/m exactly when G is weakly connected and has a single minimal source pair, with every other minimal source a singleton.",
+          "correspondence": "Binary real matrices on Fin n encode all such digraphs. The minimization and sum implement the analytical definitions. Connected on the symmetrized relation and the minimal-source predicates implement the right-hand conjunction.",
+          "definitions": "Section 2 gives the simple directed graph and Laplacian conventions. Definitions 3.1 and 3.2 define the forward levels and coefficient. Definition 2.2 and Lemma B.4 give the minimal source subgraph convention.",
+          "hypotheses": "G is a finite, unweighted, loopless simple directed graph with m > 3 arcs. Opposite arcs may coexist.",
+          "reviewer": "site-review-B0XhcDcJa3d54tc0QmNuyOFI9j77FoqRtp3CicuQu_U",
+          "scope": "The sole assertion is the second sentence of B.3. The excluded open intervals occur in its first sentence, and §3.2 Conjecture 3.6 separately asks about bounds by one and balance.",
+          "source_statement": "Appendix B, p. 22, Conjecture B.3 second sentence beginning “Moreover, if m > 3”. The journal Supplementary Information, p. 8, has the same sentence in Conjecture 3.3."
+        },
+        "dependencies": "The frozen target uses Mathlib for Euclidean norms, matrices and connectivity. The independent disproof compiled against this target using the frozen Lean and Mathlib versions.",
+        "domains": "Finite directed graphs, natural vertex and arc counts, real adjacency matrices and level vectors, and finite vertex subsets.",
+        "evidence": {
+          "audit_sha256": "3099f04ba74266cd4a96804f4f7f19d54ceb5f287c987738fa4a1e33e8bf3014",
+          "owner_pull_request": 1,
+          "proposal_sha256": "269c089c1e79a54d68a41cc3f9f05bfea138f9b84c29a0063655d2af0fbcece3"
+        },
+        "nonvacuity": "The four-arc graph 0↔1, 2→3→4 has minimum-norm forward levels (0,0,-1,0,1). The coefficient is 1/2 and its undirected graph has two components.",
+        "preparer": "site-publication-310e0744c26a262a155c64c36cef97455e1816fd",
+        "reviewer": "site-review-B0XhcDcJa3d54tc0QmNuyOFI9j77FoqRtp3CicuQu_U",
+        "source_sha256": "0099fe1c0e23a869acc19c4c9c0774ecc7c9bfd96324a74edcce150d4f7307e9",
+        "target_digest": "c2c4dc468bc6a295b30d3e51af2a7499156c7716ea0bb14870543c77fe0c83a4"
+      },
       "source": {
         "authors": [
           "Giannis Moutsinas",
@@ -37,7 +61,7 @@
         "revision": "310e0744c26a262a155c64c36cef97455e1816fd",
         "sha256": "0099fe1c0e23a869acc19c4c9c0774ecc7c9bfd96324a74edcce150d4f7307e9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c2c4dc468bc6a295b30d3e51af2a7499156c7716ea0bb14870543c77fe0c83a4"
     }
   }

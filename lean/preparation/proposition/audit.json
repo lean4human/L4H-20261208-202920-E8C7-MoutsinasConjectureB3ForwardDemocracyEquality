@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Isolated vertices and disconnected graphs are permitted. The later bound m > 3 rules out empty instances.",
+      "clause": "graph-domain",
+      "conclusion": "The target ranges over the unweighted specialization of the simple directed graphs in Section 2.",
+      "definitions": "An entry A i j = 1 denotes the arc from i to j. Summing binary entries counts directed arcs.",
+      "dependencies": "Finite matrices and real arithmetic from Mathlib.",
+      "hypotheses": "Entries are binary and the diagonal is zero. The two entries for opposite orientations are independent.",
+      "nonvacuity": "The bidirected pair and oriented three-vertex path give a graph with four arcs in this domain.",
+      "quantifiers": "For every finite digraph, after relabeling its vertices by Fin n, and every natural arc count m.",
+      "scope_and_credit": "Section 2 graph conventions and Appendix B, Conjecture B.3, by Moutsinas, Shuaib, Guo and Jarvis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Three arcs are outside this sentence. Four arcs are its first possible count.",
+      "clause": "arc-count",
+      "conclusion": "The same m sets the denominator of the arc mean and the threshold 2/m.",
+      "definitions": "moutsinasB3ArcTotal sums every adjacency entry once.",
+      "dependencies": "Finite summation and natural-to-real coercion.",
+      "hypotheses": "The natural count equals the real sum of entries and strictly exceeds 3.",
+      "nonvacuity": "The four-arc example satisfies both the arc count identity and the strict inequality.",
+      "quantifiers": "The assertion holds for each qualifying natural arc count m of G.",
+      "scope_and_credit": "The opening line and the second sentence of Conjecture B.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition permits singular operators and a nonzero residual.",
+      "clause": "forward-levels",
+      "conclusion": "The two stages specify the minimum-norm least-squares vector of Definition 3.1.",
+      "definitions": "The column sums are the in-degrees. The operator is the transpose of diag(d) minus A and the residual uses the Euclidean norm.",
+      "dependencies": "Mathlib EuclideanSpace, matrix transpose and matrix-vector multiplication.",
+      "hypotheses": "The quantified level g is required to satisfy both minimization properties.",
+      "nonvacuity": "Residual minimizers form a nonempty affine subspace in finite dimension, with a unique minimum-norm point. The four-arc witness attains both minima explicitly.",
+      "quantifiers": "The residual comparisons range over all real vectors, and the norm comparison ranges over all residual minimizers.",
+      "scope_and_credit": "Section 2 notation and Section 3.1, Definition 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count is positive, so the division is defined with a nonzero denominator.",
+      "clause": "forward-coefficient",
+      "conclusion": "Subtracting the mean from one gives the forward democracy coefficient.",
+      "definitions": "The forward difference is the level of the destination minus the level of the source.",
+      "dependencies": "Mathlib real arithmetic and finite sums implement the arc-indexed mean without collapsing equal differences.",
+      "hypotheses": "Unit arc weights make the weighted mean the ordinary mean indexed by all arcs.",
+      "nonvacuity": "The four witness differences are 0, 0, 1, 1, giving the coefficient 1/2.",
+      "quantifiers": "Each ordered arc contributes its own forward difference.",
+      "scope_and_credit": "Moutsinas, Shuaib, Guo and Jarvis define the arc-weighted coefficient in Section 3.2, Definition 3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A disconnected graph is admissible and has a false right-hand side.",
+      "clause": "weak-connectivity-and-equivalence",
+      "conclusion": "Both implications are asserted with coefficient 2/m as the left-hand side.",
+      "definitions": "SimpleGraph.fromRel symmetrizes the directed adjacency. Connected is connectivity of the undirected graph.",
+      "dependencies": "Mathlib SimpleGraph.fromRel and Connected.",
+      "hypotheses": "Weak connectivity occurs in the right-hand conjunction of the equivalence.",
+      "nonvacuity": "The bidirected pair disjoint from a directed path has coefficient 2/4 and two weak components.",
+      "quantifiers": "The equivalence is checked for each graph and its qualifying forward level.",
+      "scope_and_credit": "Conjecture B.3 second sentence and journal Supplementary Information Conjecture 3.3 second sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source-pair condition allows zero other minimal sources. A singleton with no incoming arc is a source vertex.",
+      "clause": "minimal-source-structure",
+      "conclusion": "The source pair exists and is unique because all other minimal sources have cardinality one.",
+      "definitions": "Minimal source means nonempty and inclusion-minimal with no incoming arc from the complement. A strongly connected two-vertex induced subgraph has both opposite arcs.",
+      "dependencies": "Finite sets, strict inclusion, cardinality and binary adjacency.",
+      "hypotheses": "On the right-hand side this structure is required together with weak connectivity.",
+      "nonvacuity": "The two-vertex component of the disproof is a source pair, and the first vertex of its separate chain is a singleton source.",
+      "quantifiers": "There exists a minimal source set S which is a pair, and every distinct minimal source set T is a singleton.",
+      "scope_and_credit": "Definition 2.2, read with the proper-subset argument in Lemma B.4, and Conjecture B.3 second sentence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "269c089c1e79a54d68a41cc3f9f05bfea138f9b84c29a0063655d2af0fbcece3",
+  "repository": "lean4human/L4H-20261208-202920-E8C7-MoutsinasConjectureB3ForwardDemocracyEquality",
+  "reviewer_operation": "site-review-B0XhcDcJa3d54tc0QmNuyOFI9j77FoqRtp3CicuQu_U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and the original bilingual publication agree with the complete second sentence of Conjecture B.3 in arXiv:1908.04358v4. Section 2 and Definitions 3.1 and 3.2 supply the graph and coefficient conventions. Weak connectivity stays inside the right-hand side, and the use of inclusion-minimal nonempty vertex sets follows the proper-subset argument of Lemma B.4. The same four authors give the exact equivalence again in journal Supplementary Information Conjecture 3.3. The v2 and v3 precursors in Conjecture 3.19 use hierarchical decomposability and their earlier coefficient notation. Lemma B.2 supplies a formula in the weakly connected setting. The original source poses the full registered equivalence as a conjecture.",
+  "source_digest": "0099fe1c0e23a869acc19c4c9c0774ecc7c9bfd96324a74edcce150d4f7307e9",
+  "target_id": "proposition"
+}
