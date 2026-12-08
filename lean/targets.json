@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-202920-E8C7-MoutsinasConjectureB3ForwardDemocracyEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ have $m>3$ arcs. Write $A=(a_{ij})$ for its binary adjacency matrix, $d_j=\\sum_i a_{ij}$ for its in-degrees, and $M=(\\operatorname{diag}(d)-A)^{\\mathsf T}$. Let $g$ be the minimum Euclidean norm vector among the minimizers of $\\|Mx-d\\|_2$. The forward democracy coefficient is\n\n$$\n\\eta_f(G)=1-\\frac{1}{m}\\sum_{i\\to j}(g_j-g_i),\n$$\n\nwhere the sum runs over the arcs. Does $\\eta_f(G)=2/m$ hold if and only if $G$ is weakly connected and has exactly one minimal source subgraph consisting of a source pair, with every other minimal source subgraph consisting of a single source vertex?",
+          "title": "Moutsinas et al. Conjecture B.3 on when the forward democracy coefficient equals 2/m",
+          "value": "The proposed equivalence asks whether the smallest positive value singled out by Conjecture B.3 identifies the structure of the source subgraphs."
+        },
+        "zh": {
+          "statement": "设 $G$ 有 $m>3$ 条弧。记二元邻接矩阵为 $A=(a_{ij})$，入度为 $d_j=\\sum_i a_{ij}$，并设 $M=(\\operatorname{diag}(d)-A)^{\\mathsf T}$。令 $g$ 为使 $\\|Mx-d\\|_2$ 最小的向量中欧几里得范数最小的一个。前向民主系数定义为\n\n$$\n\\eta_f(G)=1-\\frac{1}{m}\\sum_{i\\to j}(g_j-g_i),\n$$\n\n其中求和遍历所有弧。$\\eta_f(G)=2/m$ 是否恰好在下述条件成立时成立？$G$ 弱连通，且恰有一个最小源子图是源点对，其余每个最小源子图均为一个源顶点。",
+          "title": "Moutsinas 等人的猜想 B.3：前向民主系数等于 2/m 的充要条件",
+          "value": "这个等价式询问，猜想 B.3 所指出的最小正值能否刻画源子图的结构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giannis Moutsinas",
+          "Choudhry Shuaib",
+          "Weisi Guo",
+          "Stephen Jarvis"
+        ],
+        "locator": "arXiv:1908.04358v4, Appendix B, p. 22, Conjecture B.3, second sentence beginning “Moreover, if m > 3”.",
+        "path": "README.md",
+        "prior_credit": "Moutsinas, Shuaib, Guo and Jarvis posed this exact equivalence in arXiv v4 (2020) and repeated it in Supplementary Information, Conjecture 3.3 (2021). Their v2 Conjecture 3.19 (2019) is a precursor with a different structural condition.",
+        "revision": "310e0744c26a262a155c64c36cef97455e1816fd",
+        "sha256": "0099fe1c0e23a869acc19c4c9c0774ecc7c9bfd96324a74edcce150d4f7307e9"
+      },
+      "state": "preparing",
+      "target_digest": "c2c4dc468bc6a295b30d3e51af2a7499156c7716ea0bb14870543c77fe0c83a4"
+    }
+  }
 }
